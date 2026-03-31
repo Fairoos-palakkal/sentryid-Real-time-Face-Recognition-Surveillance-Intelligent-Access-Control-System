@@ -1,0 +1,47 @@
+source # ════════════════════════════════════════════════════════════════════════════
+# SentryID — Pinned Dependencies
+# ════════════════════════════════════════════════════════════════════════════
+# Install:  pip install -r requirements.txt
+# For Mac:  pip install onnxruntime-silicon==1.17.0  (replaces onnxruntime)
+# For GPU:  pip install onnxruntime-gpu==1.17.0      (replaces onnxruntime)
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Inference Runtime ────────────────────────────────────────────────────────
+# Use ONE of the following (uncomment the line matching your platform):
+onnxruntime ==1.17.0             # CPU fallback / CI
+# onnxruntime-silicon==1.17.0          # Apple M1/M2 with CoreML
+# onnxruntime-gpu==1.17.0              # NVIDIA CUDA + TensorRT
+
+# ── Face Detection & Recognition ─────────────────────────────────────────────
+insightface==0.7.3
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+
+# ── Model Conversion (FP16/TensorRT) ────────────────────────────────────────
+onnx==1.16.0
+onnxmltools==1.12.0
+onnxconverter-common==1.14.0
+
+# ── Tracking (ByteTrack) ────────────────────────────────────────────────────
+lap==0.4.0
+scipy==1.13.0
+filterpy==1.4.5
+
+# ── Vector Search ────────────────────────────────────────────────────────────
+faiss-cpu==1.8.0
+# faiss-gpu==1.7.2                     # Uncomment for NVIDIA GPU
+
+# ── API Server ───────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+websockets==12.0
+pydantic==2.7.1
+python-multipart==0.0.9
+
+# ── PyTorch (CPU-only for Mac / embedding utilities) ─────────────────────────
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+Pillow==10.3.0
+tqdm==4.66.4

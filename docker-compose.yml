@@ -1,0 +1,59 @@
+# ════════════════════════════════════════════════════════════════════════════
+# SentryID — Docker Compose Configuration
+# ════════════════════════════════════════════════════════════════════════════
+# Usage:
+#   docker-compose --profile mac up --build       # Apple Silicon
+#   docker-compose --profile gpu up --build       # NVIDIA GPU
+# ════════════════════════════════════════════════════════════════════════════
+
+version: "3.9"
+
+services:
+  # ── Apple Silicon (M1/M2) Service ──────────────────────────────────────
+  sentryid-mac:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PLATFORM: mac
+    image: sentryid:mac
+    container_name: sentryid-mac
+    profiles:
+      - mac
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - SENTRYID_PLATFORM=apple_silicon
+      - SENTRYID_LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  # ── NVIDIA GPU Service ─────────────────────────────────────────────────
+  sentryid-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PLATFORM: gpu
+    image: sentryid:gpu
+    container_name: sentryid-gpu
+    profiles:
+      - gpu
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - SENTRYID_PLATFORM=nvidia_gpu
+      - SENTRYID_LOG_LEVEL=INFO
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

@@ -1,0 +1,50 @@
+# ════════════════════════════════════════════════════════════════════════════
+# SentryID .gitignore
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Python ───────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environments ─────────────────────────────────────────────────
+venv/
+.venv/
+env/
+myenv/
+
+# ── ONNX Models & Weights (large binary files) ──────────────────────────
+models/*.onnx
+models/*.engine
+models/_cache/
+!models/.gitkeep
+!models/manifest.json
+
+# ── Data (runtime-generated) ─────────────────────────────────────────────
+data/attendance/*.csv
+data/gallery/*.npy
+data/gallery/*.pkl
+!data/gallery/.gitkeep
+!data/attendance/.gitkeep
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ── Docker ───────────────────────────────────────────────────────────────
+.docker/
+
+# ── Logs ─────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Jupyter ──────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
